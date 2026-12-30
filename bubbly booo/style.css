@@ -1,0 +1,376 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #171528;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* LOADER */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #171528;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+    transition: opacity .8s;
+}
+
+#loader.fade {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loader-heart {
+    color: #ffafd0;
+    font-size: 55px;
+    animation: heartbeat 1s infinite;
+}
+
+#loader h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+#loader p {
+    color: #e8c9da;
+    font-size: 11px;
+}
+
+.progress {
+    width: 190px;
+    height: 5px;
+    background: #493449;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0;
+    height: 100%;
+    background: #ffafd0;
+    transition: width .2s;
+}
+
+/* 3D WORLD */
+
+#scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+#scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* OVERLAY */
+
+.overlay {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(15, 12, 30, .25);
+    text-align: center;
+    pointer-events: none;
+}
+
+.overlay button,
+.overlay .panel,
+.overlay .welcome,
+.overlay .gallery {
+    pointer-events: auto;
+}
+
+header {
+    position: absolute;
+    top: 22px;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #ffe0b0;
+}
+
+#countdown {
+    color: #ffd3e3;
+    letter-spacing: 1px;
+}
+
+.welcome {
+    max-width: 650px;
+    animation: appear 1.2s ease;
+}
+
+.date {
+    color: #ffbdd5;
+    letter-spacing: 3px;
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h1 span {
+    color: #ffafd0;
+}
+
+.subtitle {
+    color: #f5e4ed;
+    font-size: 13px;
+    line-height: 2;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 24px;
+    margin-top: 22px;
+    background: linear-gradient(135deg,#ffe4ef,#f3a8c7);
+    color: #382438;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #ffafd077;
+}
+
+.secondary {
+    background: #ffffff18;
+    color: #ffe4ef;
+    border: 1px solid #ffcee0;
+}
+
+/* PANELS */
+
+.panel {
+    width: min(450px, 92vw);
+    padding: 30px 24px;
+    border: 1px solid #ffffff44;
+    border-radius: 23px;
+    background: rgba(30,23,44,.93);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 60px #0005;
+    animation: appear .6s ease;
+}
+
+.panel h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffb5d0;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    color: #f6e6ef;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.pixel-heart {
+    font-size: 55px;
+    color: #ff8ebc;
+    animation: heartbeat 1.2s infinite;
+    margin-bottom: 15px;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.diamond {
+    font-size: 65px;
+    margin-top: 20px;
+    animation: float 2s infinite ease-in-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LETTER */
+
+#letter h3 {
+    color: #ffb5d0;
+    margin-top: 18px;
+    font-family: 'Playfair Display', serif;
+}
+
+#letter p {
+    margin-top: 13px;
+}
+
+.signature {
+    color: #ffafd0 !important;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+    width: min(600px, 94vw);
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: rgba(30,23,44,.95);
+    border: 1px solid #ffffff44;
+    border-radius: 22px;
+    animation: appear .5s ease;
+}
+
+.gallery h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffb5d0;
+    font-size: 25px;
+}
+
+.gallery > p {
+    font-size: 11px;
+    margin: 10px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.photo-card {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border: 2px solid #ffc1d9;
+    border-radius: 12px;
+    background: linear-gradient(145deg,#6d536c,#d78eae);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.photo-card.empty::before {
+    content: attr(data-label);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    color: #fff0f6;
+    font-size: 10px;
+    z-index: 1;
+}
+
+/* MUSIC */
+
+#musicBtn {
+    position: fixed;
+    z-index: 10;
+    bottom: 22px;
+    right: 20px;
+    padding: 12px 17px;
+    margin: 0;
+}
+
+/* FOOTER */
+
+footer {
+    position: absolute;
+    bottom: 20px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #ffffffa0;
+}
+
+/* ANIMATIONS */
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media(max-width:600px) {
+
+    header {
+        left: 12px;
+        right: 12px;
+        font-size: 8px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .panel {
+        padding: 22px 16px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery {
+        padding: 17px;
+    }
+
+    #musicBtn {
+        bottom: 12px;
+        right: 10px;
+        font-size: 9px;
+    }
+}
